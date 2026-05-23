@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Log Analyzer - MiMo V2.5 Powered</title>
+<style>
+:root { --primary: #ef4444; --secondary: #f87171; --bg: #0f172a; --surface: #1e293b; --text: #e2e8f0; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; }
+.header { background: linear-gradient(135deg, var(--primary), #dc2626); padding: 2rem; text-align: center; }
+.header h1 { font-size: 2rem; margin-bottom: 0.5rem; }
+.header p { opacity: 0.9; font-size: 1.1rem; }
+.badge { display: inline-block; background: rgba(255,255,255,0.2); padding: 0.3rem 0.8rem; border-radius: 1rem; font-size: 0.8rem; margin-top: 0.5rem; }
+.container { display: grid; grid-template-columns: 300px 1fr 350px; height: calc(100vh - 140px); gap: 1px; background: #334155; }
+.panel { background: var(--surface); padding: 1rem; overflow-y: auto; }
+.panel h3 { color: var(--secondary); margin-bottom: 1rem; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 0.05em; }
+.log-entry { padding: 0.5rem; border-radius: 0.3rem; margin-bottom: 0.3rem; font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; border-left: 3px solid; }
+.log-error { background: rgba(239,68,68,0.1); border-color: #ef4444; }
+.log-warn { background: rgba(234,179,8,0.1); border-color: #eab308; }
+.log-info { background: rgba(59,130,246,0.1); border-color: #3b82f6; }
+.agent-card { background: var(--bg); border-radius: 0.5rem; padding: 1rem; margin-bottom: 0.8rem; border: 1px solid #334155; }
+.agent-card h4 { color: var(--primary); margin-bottom: 0.5rem; }
+.agent-card p { font-size: 0.85rem; opacity: 0.8; }
+.metric { display: flex; justify-content: space-between; padding: 0.5rem 0; border-bottom: 1px solid #334155; }
+.metric-value { color: var(--primary); font-weight: bold; }
+.timeline { position: relative; padding-left: 1.5rem; }
+.timeline::before { content: ''; position: absolute; left: 0.5rem; top: 0; bottom: 0; width: 2px; background: #334155; }
+.timeline-item { position: relative; margin-bottom: 1rem; }
+.timeline-item::before { content: ''; position: absolute; left: -1.25rem; top: 0.5rem; width: 10px; height: 10px; border-radius: 50%; background: var(--primary); }
+.timeline-item p { font-size: 0.85rem; }
+.timeline-item .time { font-size: 0.7rem; color: #64748b; }
+.status-bar { background: #1e293b; padding: 0.5rem 2rem; display: flex; justify-content: space-between; font-size: 0.8rem; color: #94a3b8; border-top: 1px solid #334155; }
+</style>
+</head>
+<body>
+<div class="header">
+    <h1>🔍 AI Log Analyzer</h1>
+    <p>Multi-Agent Log Analysis powered by MiMo V2.5 Pro</p>
+    <span class="badge">Pattern Agent • Root Cause Agent • Solution Agent</span>
+</div>
+<div class="container">
+    <div class="panel">
+        <h3>📋 Log Stream</h3>
+        <div class="log-entry log-error">[ERROR] 14:23:01 Connection timeout to db-primary:5432</div>
+        <div class="log-entry log-error">[ERROR] 14:23:02 Failed to execute query: relation "users" does not exist</div>
+        <div class="log-entry log-warn">[WARN] 14:23:03 Connection pool exhausted (max: 20, active: 20)</div>
+        <div class="log-entry log-info">[INFO] 14:23:04 Attempting reconnection to db-replica:5433</div>
+        <div class="log-entry log-error">[ERROR] 14:23:05 Health check failed: /api/health returned 503</div>
+        <div class="log-entry log-warn">[WARN] 14:23:06 Circuit breaker OPEN for service: user-service</div>
+        <div class="log-entry log-info">[INFO] 14:23:07 Fallback cache activated for user lookups</div>
+        <div class="log-entry log-error">[ERROR] 14:23:08 Cascade failure detected: 3 downstream services affected</div>
+        <div class="log-entry log-warn">[WARN] 14:23:09 Memory usage critical: 94% (7.5GB/8GB)</div>
+        <div class="log-entry log-info">[INFO] 14:23:10 Auto-scaling triggered: requesting 2 additional pods</div>
+    </div>
+    <div class="panel">
+        <h3>🤖 Agent Analysis</h3>
+        <div class="agent-card">
+            <h4>Pattern Agent</h4>
+            <p>Detected: Database connection cascade failure pattern. Primary DB unreachable → pool exhaustion → downstream service failures. Confidence: 96%</p>
+        </div>
+        <div class="agent-card">
+            <h4>Root Cause Agent</h4>
+            <p>Root cause: db-primary:5432 connection timeout (14:23:01). Trigger: likely network partition or DB overload. Evidence chain: 8 correlated events across 3 services in 10s window.</p>
+        </div>
+        <div class="agent-card">
+            <h4>Solution Agent</h4>
+            <p>Recommended actions: (1) Verify db-primary network connectivity, (2) Check pg_stat_activity for long-running queries, (3) Increase connection pool to 50, (4) Enable read-replica failover for user-service.</p>
+        </div>
+        <div class="timeline">
+            <h3 style="margin-left:-1.5rem;">📊 Event Timeline</h3>
+            <div class="timeline-item"><span class="time">14:23:01</span><p>DB connection timeout (root cause)</p></div>
+            <div class="timeline-item"><span class="time">14:23:02</span><p>Query failures begin</p></div>
+            <div class="timeline-item"><span class="time">14:23:03</span><p>Pool exhaustion</p></div>
+            <div class="timeline-item"><span class="time">14:23:05</span><p>Health check failures</p></div>
+            <div class="timeline-item"><span class="time">14:23:06</span><p>Circuit breaker activated</p></div>
+            <div class="timeline-item"><span class="time">14:23:08</span><p>Cascade failure (3 services)</p></div>
+        </div>
+    </div>
+    <div class="panel">
+        <h3>📈 Metrics</h3>
+        <div class="metric"><span>MTTR (Mean Time to Resolve)</span><span class="metric-value">3 min</span></div>
+        <div class="metric"><span>Patterns Detected</span><span class="metric-value">847</span></div>
+        <div class="metric"><span>Auto-Resolved</span><span class="metric-value">62%</span></div>
+        <div class="metric"><span>Token Usage (Monthly)</span><span class="metric-value">2.8M</span></div>
+        <div class="metric"><span>Team Members</span><span class="metric-value">5</span></div>
+        <div class="metric"><span>Services Monitored</span><span class="metric-value">23</span></div>
+        <div class="metric"><span>Avg Analysis Time</span><span class="metric-value">28s</span></div>
+        <div class="metric"><span>False Positive Rate</span><span class="metric-value">3.2%</span></div>
+    </div>
+</div>
+<div class="status-bar">
+    <span>Connected: Grafana • PagerDuty • Slack</span>
+    <span>Model: MiMo V2.5 Pro (200K context)</span>
+    <span>Status: Monitoring 23 services</span>
+</div>
+</body>
+</html>
